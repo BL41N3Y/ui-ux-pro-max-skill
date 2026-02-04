@@ -1,0 +1,17 @@
+{
+  "name": "ui-ux-pro-max-webapp",
+  "version": "1.0.0",
+  "description": "Web interface for UI/UX Pro Max design toolkit",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["design", "ui", "ux"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}

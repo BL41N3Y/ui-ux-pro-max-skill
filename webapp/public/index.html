@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI/UX Pro Max - Design Search</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    .search-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      margin-bottom: 30px;
+    }
+
+    .search-mode {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 15px;
+    }
+
+    .mode-btn {
+      padding: 10px 20px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 600;
+      color: #999;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -17px;
+    }
+
+    .mode-btn.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+    }
+
+    .search-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      font-size: 0.95em;
+    }
+
+    input[type="text"],
+    select {
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1em;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    button.search-btn {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button.search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    button.search-btn:active {
+      transform: translateY(0);
+    }
+
+    button.search-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .results-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .results-card h2 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 1.4em;
+    }
+
+    .results-content {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+      font-size: 0.9em;
+      line-height: 1.6;
+      color: #333;
+      max-height: 600px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #667eea;
+    }
+
+    .spinner {
+      border: 4px solid #f0f0f0;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .error {
+      background: #fee;
+      color: #c33;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #c33;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.8em;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .search-card,
+      .results-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎨 UI/UX Pro Max</h1>
+      <p class="subtitle">AI-powered design intelligence search</p>
+    </header>
+
+    <div class="search-card">
+      <div class="search-mode">
+        <button class="mode-btn active" data-mode="domain">Domain Search</button>
+        <button class="mode-btn" data-mode="stack">Stack Search</button>
+      </div>
+
+      <form class="search-form" id="searchForm">
+        <div class="form-group">
+          <label for="query">What are you looking for?</label>
+          <input type="text" id="query" placeholder="e.g., modern dashboard, SaaS, color scheme..." required>
+        </div>
+
+        <div class="form-row" id="domainRow">
+          <div class="form-group">
+            <label for="domain">Domain</label>
+            <select id="domain">
+              <option value="style">UI Styles</option>
+              <option value="product">Product Types</option>
+              <option value="color">Color Palettes</option>
+              <option value="typography">Typography</option>
+              <option value="landing">Landing Pages</option>
+              <option value="chart">Charts</option>
+              <option value="ux">UX Guidelines</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="maxResults">Max Results</label>
+            <select id="maxResults">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row" id="stackRow" class="hidden">
+          <div class="form-group">
+            <label for="stack">Framework/Stack</label>
+            <select id="stack">
+              <option value="react">React</option>
+              <option value="nextjs">Next.js</option>
+              <option value="vue">Vue</option>
+              <option value="svelte">Svelte</option>
+              <option value="nuxtjs">Nuxt.js</option>
+              <option value="astro">Astro</option>
+              <option value="html-tailwind">HTML + Tailwind</option>
+              <option value="swiftui">SwiftUI</option>
+              <option value="react-native">React Native</option>
+              <option value="flutter">Flutter</option>
+              <option value="shadcn">shadcn/ui</option>
+              <option value="jetpack-compose">Jetpack Compose</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="maxResultsStack">Max Results</label>
+            <select id="maxResultsStack">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+    </div>
+
+    <div class="results-card" id="resultsCard" style="display: none;">
+      <h2>Search Results</h2>
+      <div id="results"></div>
+    </div>
+  </div>
+
+  <script>
+    const searchForm = document.getElementById('searchForm');
+    const queryInput = document.getElementById('query');
+    const domainRow = document.getElementById('domainRow');
+    const stackRow = document.getElementById('stackRow');
+    const resultsCard = document.getElementById('resultsCard');
+    const resultsDiv = document.getElementById('results');
+    const modeBtns = document.querySelectorAll('.mode-btn');
+
+    let currentMode = 'domain';
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.mode;
+        modeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        if (currentMode === 'domain') {
+          domainRow.classList.remove('hidden');
+          stackRow.classList.add('hidden');
+        } else {
+          domainRow.classList.add('hidden');
+          stackRow.classList.remove('hidden');
+        }
+      });
+    });
+
+    searchForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const query = queryInput.value.trim();
+      if (!query) return;
+
+      resultsDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>Searching...</p></div>';
+      resultsCard.style.display = 'block';
+
+      try {
+        let endpoint, body;
+
+        if (currentMode === 'domain') {
+          endpoint = '/api/search';
+          body = {
+            query,
+            domain: document.getElementById('domain').value,
+            maxResults: parseInt(document.getElementById('maxResults').value)
+          };
+        } else {
+          endpoint = '/api/search-stack';
+          body = {
+            query,
+            stack: document.getElementById('stack').value,
+            maxResults: parseInt(document.getElementById('maxResultsStack').value)
+          };
+        }
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.error || 'Search failed');
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+          resultsDiv.innerHTML = `<div class="results-content">${escapeHtml(data.results)}</div>`;
+        } else {
+          resultsDiv.innerHTML = `<div class="error">Error: ${escapeHtml(data.error)}</div>`;
+        }
+      } catch (error) {
+        resultsDiv.innerHTML = `<div class="error">❌ Error: ${escapeHtml(error.message)}</div>`;
+      }
+    });
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
